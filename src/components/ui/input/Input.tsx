@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from 'react'
-import { RiEyeCloseLine,RiEyeLine } from 'react-icons/ri'
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 
 interface IInputProps {
     name?: string;
@@ -14,7 +14,7 @@ interface IInputProps {
     onChange?: (e:React.ChangeEvent<HTMLInputElement>) => void   
 }
 
-const Input = ({title, name, type='text', width=800, icon, font=24, placeholder, value, onChange}: IInputProps) => {
+const Input = ({title, name, type='text', width=620, icon, font=24, placeholder, value, onChange}: IInputProps) => {
     const [showPass, setShowPass] = useState<boolean>(false);
 
   return (
@@ -35,9 +35,9 @@ const Input = ({title, name, type='text', width=800, icon, font=24, placeholder,
                     onClick={() => setShowPass(!showPass)}
                 >
                     {showPass ? (
-                        <RiEyeLine className='text-black text-3xl z-30'  />
+                        <FiEye className='text-black text-3xl z-30'  />
                     ) : (
-                        <RiEyeCloseLine className='text-black text-3xl z-30' />
+                        <FiEyeOff className='text-black text-3xl z-30' />
                     )}
                 </div>
             )}
