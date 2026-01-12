@@ -14,7 +14,7 @@ interface IInputProps {
     onChange?: (e:React.ChangeEvent<HTMLInputElement>) => void   
 }
 
-const Input = ({title, name, type='text', width=620, icon, font=24, placeholder, value, onChange}: IInputProps) => {
+const Input = ({title, name, type='text', width=620, icon, font=20, placeholder, value, onChange}: IInputProps) => {
     const [showPass, setShowPass] = useState<boolean>(false);
 
   return (
