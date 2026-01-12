@@ -5,16 +5,34 @@ import building from './../../../public/images/building1.jpg'
 import Button from '@/components/ui/button/Button'
 import Input from '@/components/ui/input/Input'
 import Signup from './components/Signup'
+import { login } from '@/services/login'
+import { useRouter } from 'next/navigation'
 
 const AuthPage = () => {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [errors, setErrors] = useState<string | null>(null);
   const [formData, setFromData] = useState({
     email: "",
-    pasword: "",
-  })
+    password: "",
+  });
+  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const {name, value} = e.target
     setFromData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async () => {
+    setIsLoading(true);
+    setErrors(null);
+    try {
+      const result = await login(formData);
+      router.push('/dashboard');
+    } catch (error: any) {
+      setErrors(error.message);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
 
@@ -39,26 +57,33 @@ const AuthPage = () => {
                 </div>
                 <div className='flex flex-col gap-4'>
                   <h1 className='small-title text-white'>Enter your email</h1>
+                  
                   <Input
                   placeholder='Email . . .'
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                    />
+                  {errors && (<div className='text-red-600 text-xl'>{errors}</div>)}
                 </div>
                 <div className='flex flex-col gap-4'>
                   <h1 className='small-title text-white'>Enter your password</h1>
                   <Input 
                   placeholder='Password . . .'
-                  name="pasword"
+                  name="password"
                   type='password'
-                  value={formData.pasword}
+                  value={formData.password}
                   onChange={handleChange}
                   icon={true}
                   />
                 </div>
                 <div className='w-full h-auto flex justify-end'>
-                  <Button title='Log In' width={150} />
+                  <Button 
+                  title='Log In' 
+                  width={150}
+                  onClick={handleSubmit}
+                  isLoading={isLoading}
+                  loadingTitle='Logging In...' />
                 </div>
               </div>
             </div>

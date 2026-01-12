@@ -15,3 +15,13 @@ export interface IRegisterResponse {
     accessToken: string;
     refreshToken: string;
 }
+
+export interface ILoginBody {
+    email: string;
+    password: string;
+}
+
+export interface ILoginResponse {
+    accessToken: string;
+    refreshToken: string;
+}

@@ -22,7 +22,7 @@ const Signup = () => {
         password: "",
         role: Roles.resident,
     });
-    const router = useRouter()
+    const router = useRouter();
     
     const handleRoleChange = (role: Roles) => {
       setFromData(prev => ({
@@ -42,10 +42,8 @@ const Signup = () => {
       setErrors(null);
       try {
         const res = await register(formData);
-        console.log('res:', res);
         router.push('/dashboard')
       } catch (error: any) {
-        console.log(error.message)
         setErrors(error.message)
       } finally {
         setIsLoading(false);
@@ -74,6 +72,7 @@ const Signup = () => {
                   value={formData.email}
                   onChange={handleChange}
                    />
+                  {errors && (<div className='text-red-600 text-xl'>{errors}</div>)}
                 </div>
                 <div className='flex flex-col gap-4'>
                   <h1 className='small-title text-white'>Enter your password</h1>
