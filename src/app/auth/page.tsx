@@ -13,7 +13,6 @@ const AuthPage = () => {
   })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    e.preventDefault();
     const {name, value} = e.target
     setFromData((prev) => ({ ...prev, [name]: value }))
   }

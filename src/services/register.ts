@@ -2,7 +2,7 @@ import { IRegisterResponse, IRegisterBody } from "@/interfaces/interface";
 
 export async function register(bodyData: IRegisterBody): Promise<IRegisterResponse>{
     try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/iam/auth/register`, {
+        const response = await fetch(`/api/register`, {
         method: 'POST',
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(bodyData),

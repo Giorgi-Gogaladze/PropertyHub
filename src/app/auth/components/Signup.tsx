@@ -7,12 +7,12 @@ import Image from 'next/image'
 import { roles, Roles } from '@/enums/role.enum'
 import { RiArrowDownSLine } from 'react-icons/ri'
 import { register } from '@/services/register'
+import { useRouter } from 'next/navigation'
 
 const Signup = () => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [errors, setErrors] = useState<string | null>(null);
-    const [success, setSuccess] = useState<boolean>(false);
     const [formData, setFromData] = useState<{
         email: string
         password: string
@@ -22,6 +22,7 @@ const Signup = () => {
         password: "",
         role: Roles.resident,
     });
+    const router = useRouter()
     
     const handleRoleChange = (role: Roles) => {
       setFromData(prev => ({
@@ -30,7 +31,7 @@ const Signup = () => {
       }));
       setIsModalOpen(false);
     }
-
+    
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const {name, value} = e.target;
       setFromData((prev) => ({...prev, [name]: value}))
@@ -41,8 +42,8 @@ const Signup = () => {
       setErrors(null);
       try {
         const res = await register(formData);
-        console.log('res:', res)
-        setSuccess(success);
+        console.log('res:', res);
+        router.push('/dashboard')
       } catch (error: any) {
         console.log(error.message)
         setErrors(error.message)
@@ -63,9 +64,6 @@ const Signup = () => {
             <div className='absolute inset-0 z-10 flex items-center flex-col gap-16 justify-center px-32 py-28'>
               <div className='text-white text-5xl font-semibold w-full flex justify-start px-10'>
                 <h1>Sign Up</h1>
-                {success && (
-                  <h1>success</h1>
-                )}
               </div>
               < div className=' w-full h-full backdrop-blur-md rounded-2xl z-10 flex flex-col justify-between p-10'>
                 <div className='flex flex-col gap-4'>
