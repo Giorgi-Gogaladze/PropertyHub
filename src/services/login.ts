@@ -1,4 +1,4 @@
-import { ILoginBody, ILoginResponse } from "@/interfaces/interface";
+import { ILoginBody } from "@/interfaces/interface";
 
 export async function login(loginData: ILoginBody){
     try {

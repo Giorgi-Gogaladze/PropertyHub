@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Poppins } from "next/font/google";
+import { Lato } from "next/font/google";
+import Navbar from "@/components/Navbar";
 
-const poppins = Poppins({
+const lato = Lato({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'], 
-  variable: '--font-poppins',
+  weight: ["100", "300", "400", "700", "900"], 
+  variable: '--font-lato',
 })
 
 export const metadata: Metadata = {
@@ -25,7 +26,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={poppins.className}>
+        className={`${lato.className} flex flex-col`} >
+        <Navbar />
         {children}
       </body>
     </html>

@@ -7,7 +7,8 @@
   --dark-bg: #f5f4f4;
   --blue-button: #1e1efd;
   --blue-button-dark: #00f;
-
+  --blue-heading: #1269c7;
+  --gray-text: #595C73
 }
 
 /* @theme inline {
@@ -29,7 +30,7 @@
 }
 
 body {
-  background: var(--background);
+  background: var(--foreground);
   color: var(--foreground);
   display: flex;
   justify-content: center;
@@ -41,7 +42,8 @@ body {
   background: white;
   color: black;
   margin: 0;
-  padding: 0;
+  padding-left: 4rem;
+  padding-right: 4rem;
 }
 .dark-bg-image {
   position: relative;
@@ -57,4 +59,28 @@ body {
   font-size: 18px;
   letter-spacing:0ch;
   font-weight: 400;
+}
+.nav_heading {
+  position: relative;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgb(79, 77, 77);
+  padding-bottom: 5px;
+}
+.nav_heading::after {
+  content: '';
+  position: absolute;
+  width:0;
+  background: #002aff;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  transition: width 0.3s ease-in-out;
+  border-radius: 2px;
+}
+
+.nav_heading:hover::after,
+.nav_heading.active::after{
+  width: 100%;
 }
