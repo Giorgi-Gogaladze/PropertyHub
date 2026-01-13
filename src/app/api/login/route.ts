@@ -36,7 +36,7 @@ export async function POST(req: NextRequest){
             path: '/',
             secure: process.env.NODE_ENV === 'production',
         })
-        return NextResponse.json(data)
+        return NextResponse.json({success: true})
     } catch (error) {
         return NextResponse.json(
             {message: 'unexpected login error'},
