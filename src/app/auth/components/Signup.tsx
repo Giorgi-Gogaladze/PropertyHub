@@ -51,7 +51,7 @@ const Signup = () => {
     }
 
   return (
-        <main className='w-full h-full overflow-hidden bg-blue-400 relative' >
+        <main className='w-full h-full overflow-hidden relative' >
             <Image
             src={bg}
             alt='building'

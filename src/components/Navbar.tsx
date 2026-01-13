@@ -6,10 +6,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import userImage from '../../public/images/user_image.jpg'
 import { MdLogout } from 'react-icons/md'
+import { handleLogout } from '@/services/logout'
 
 const Navbar = () => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const pathname = usePathname();
+
 
   return (
     <nav className='w-full h-22 bg-white shadow-xl  px-16 py-3 z-20'>
@@ -69,7 +71,9 @@ const Navbar = () => {
                                     </div>
                                 </div>
                                 </div>
-                                <div className='w-full h-full flex items-center gap-3 p-3 cursor-pointer'>
+                                <div 
+                                onClick={handleLogout}
+                                className='w-full h-full flex items-center gap-3 p-3 cursor-pointer'>
                                     <MdLogout className='text-[2rem]' />
                                     <p className='font-medium leading-1.5 text-[1.4rem] text-(--gray-text) hover:text-(--blue-button)'>Log out</p>
                                 </div>
