@@ -18,31 +18,17 @@ export const metadata: Metadata = {
     icon: 'images/icon.png'
    }
 };
-async function getUser() {
-  const cookieStore = await cookies();
-  const accessToken = cookieStore.get("accessToken")?.value;
-  if (!accessToken) return null;
-
-  const res = await fetch("https://techgazzeta.org/iam/me", {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    cache: "no-store",
-  });
-
-  if (!res.ok) return null;
-  return res.json();
-}
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const user = await getUser();
   return (
     <html lang="en">
       <body
         className={`${lato.className} flex flex-col`} >
-        <Navbar user={user} />
+        <Navbar/>
         {children}
       </body>
     </html>

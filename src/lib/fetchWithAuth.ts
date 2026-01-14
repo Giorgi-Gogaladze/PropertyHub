@@ -18,7 +18,7 @@ export async function fetchWithAuth(
 
     if(!isRefreshing){
         isRefreshing = true;
-        refreshPromise =  fetch('/api/refresh', {
+        refreshPromise =  fetch('/api/auth/refresh', {
             method: 'POST',
             credentials: 'include'
         })
@@ -30,7 +30,6 @@ export async function fetchWithAuth(
     try {
         await refreshPromise
     } catch (error) {
-        window.location.href ='/auth'
         throw new Error('session expired')
     }
 

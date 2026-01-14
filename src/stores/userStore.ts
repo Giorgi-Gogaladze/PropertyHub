@@ -8,13 +8,13 @@ export type User = {
 };
 
 export type UserState = {
-  user: User | null | undefined;
+  user: User | null ;
   setUser: (user: User | null) => void;
   logout: () => void;
 };
 
 export const useUserStore = create<UserState>((set) => ({
-  user: undefined,
+  user: null,
   setUser: (user) => set({ user }),
   logout: () => set({ user: null }),
 }));
