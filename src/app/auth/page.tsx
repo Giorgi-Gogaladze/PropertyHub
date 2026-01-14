@@ -5,7 +5,7 @@ import building from './../../../public/images/building1.jpg'
 import Button from '@/components/ui/button/Button'
 import Input from '@/components/ui/input/Input'
 import Signup from './components/Signup'
-import { login } from '@/services/login'
+import { login } from '@/services/auth/login'
 import { useRouter } from 'next/navigation'
 
 const AuthPage = () => {

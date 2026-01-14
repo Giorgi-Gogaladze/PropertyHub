@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Lato } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import { cookies } from "next/headers";
 
 const lato = Lato({
   subsets: ['latin'],
@@ -17,17 +18,31 @@ export const metadata: Metadata = {
     icon: 'images/icon.png'
    }
 };
+async function getUser() {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("accessToken")?.value;
+  if (!accessToken) return null;
 
-export default function RootLayout({
+  const res = await fetch("https://techgazzeta.org/iam/me", {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
+
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await getUser();
   return (
     <html lang="en">
       <body
         className={`${lato.className} flex flex-col`} >
-        <Navbar />
+        <Navbar user={user} />
         {children}
       </body>
     </html>

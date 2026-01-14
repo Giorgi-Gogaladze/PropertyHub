@@ -6,7 +6,7 @@ import bg from './../../../../public/images/dottedbg.jpg'
 import Image from 'next/image'
 import { roles, Roles } from '@/enums/role.enum'
 import { RiArrowDownSLine } from 'react-icons/ri'
-import { register } from '@/services/register'
+import { register } from '@/services/auth/register'
 import { useRouter } from 'next/navigation'
 
 const Signup = () => {

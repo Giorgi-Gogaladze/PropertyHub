@@ -1,17 +1,17 @@
 'use client'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, {  useState } from 'react'
 import logo from '../../public/images/Icon.png'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import userImage from '../../public/images/user_image.jpg'
 import { MdLogout } from 'react-icons/md'
-import { handleLogout } from '@/services/logout'
+import { handleLogout } from '@/services/auth/logout'
+import { User } from '@/stores/userStore'
 
-const Navbar = () => {
+const Navbar = ({user}: {user: User}) => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const pathname = usePathname();
-
 
   return (
     <nav className='w-full h-22 bg-white shadow-xl  px-16 py-3 z-20'>
@@ -66,13 +66,13 @@ const Navbar = () => {
                                         className='object-center' />
                                     </div>
                                     <div className='flex flex-col justify-around items-center py-1'>
-                                        <h1 className='font-medium leading-1.5 text-[1.2rem] text-(--gray-text)'>gogaladzegio@gmail.com</h1>
-                                        <p className='font-normal tracking-wider text-[1rem] text-(--gray-text)'>Role: resident</p>
+                                        <h1 className='font-medium leading-1.5 text-[1.2rem] text-(--gray-text)'>{user?.email}</h1>
+                                        <p className='font-normal tracking-wider text-[1rem] text-(--gray-text)'>Role: {user?.role}</p>
                                     </div>
                                 </div>
                                 </div>
                                 <div 
-                                onClick={handleLogout}
+                                onClick={() => handleLogout()}
                                 className='w-full h-full flex items-center gap-3 p-3 cursor-pointer'>
                                     <MdLogout className='text-[2rem]' />
                                     <p className='font-medium leading-1.5 text-[1.4rem] text-(--gray-text) hover:text-(--blue-button)'>Log out</p>

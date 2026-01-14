@@ -2,7 +2,7 @@ import { ILoginBody } from "@/interfaces/interface";
 
 export async function login(loginData: ILoginBody){
     try {
-        const response = await fetch('/api/login', {
+        const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: {'Content-type': 'application/json'},
         body: JSON.stringify(loginData),
