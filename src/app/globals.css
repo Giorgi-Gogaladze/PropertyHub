@@ -8,7 +8,9 @@
   --blue-button: #1e1efd;
   --blue-button-dark: #00f;
   --blue-heading: #1269c7;
-  --gray-text: #595C73
+  --gray-text: #595C73;
+  --dark-gray-text: #3c3e4c;
+  --blur-white: #ffffffcb;
 }
 
 /* @theme inline {
@@ -30,7 +32,8 @@
 }
 
 body {
-  background: var(--foreground);
+  /* background: var(--foreground); */
+  background-color: white;
   color: var(--foreground);
   display: flex;
   justify-content: center;
@@ -39,11 +42,8 @@ body {
 
 .page {
   width: 1920px;
-  background: white;
   color: black;
   margin: 0;
-  padding-left: 4rem;
-  padding-right: 4rem;
 }
 .dark-bg-image {
   position: relative;

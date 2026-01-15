@@ -20,6 +20,7 @@ export async function POST() {
         });
 
         if(!response.ok){
+            console.log('refresh response status:', response.status);
             return NextResponse.json(
             {message: 'refreshtoken is invalid'},
             {status: 401}
@@ -30,7 +31,7 @@ export async function POST() {
 
         cookieStore.set('accessToken', accessToken, {
             httpOnly: true,
-            sameSite: 'lax',
+            sameSite: 'none',
             path: '/',
             secure: process.env.NODE_ENV === 'production'
         });

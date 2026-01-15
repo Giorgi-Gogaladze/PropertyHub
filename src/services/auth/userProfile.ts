@@ -1,8 +1,9 @@
+import { fetchWithAuth } from "@/lib/fetchWithAuth";
 import { User } from "@/stores/userStore";
 
 export async function userProfile() {
     try {
-        const res = await fetch('/api/auth/profile',{
+        const res = await fetchWithAuth('/api/auth/profile',{
             credentials: 'include',
         });
         if (!res.ok){
