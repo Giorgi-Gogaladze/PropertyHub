@@ -20,3 +20,10 @@ export interface ILoginBody {
     email: string;
     password: string;
 }
+
+export interface IBuilding {
+    id?: string;
+    name?: string;
+    address?: string;
+    createdAt?: string;
+}

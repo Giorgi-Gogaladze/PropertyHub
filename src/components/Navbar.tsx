@@ -39,12 +39,12 @@ const Navbar = () => {
                 </div>
             </Link>
             <div className='p-3 col-span-4  overflow-hidden flex items-center justify-start gap-4 sm:gap-6 md:gap-10 lg:gap-16 mx-12 px-12 border-l-4 border-gray-200 border-r-4 text-(--gray-text))'>
-                <h1 className={`nav_heading ${pathname === '/dashboard' ? 'active' : ''}`}>
+                <h1 className={`nav_heading ${pathname.startsWith('/dashboard') ? 'active' : ''}`}>
                     <Link href='/dashboard'>Dashboard</Link>
                 </h1>
-                <h1 className={`nav_heading ${pathname === '/nav1' ? 'active' : ''}`}>nav1</h1>
-                <h1 className={`nav_heading ${pathname === '/nav2' ? 'active' : ''}`}>nav2</h1>
-                <h1 className={`nav_heading ${pathname === '/nav3' ? 'active' : ''}`}>nav3</h1>
+                <h1 className={`nav_heading ${pathname.startsWith('/nav1') ? 'active' : ''}`}>nav1</h1>
+                <h1 className={`nav_heading ${pathname.startsWith('/nav2') ? 'active' : ''}`}>nav2</h1>
+                <h1 className={`nav_heading ${pathname.startsWith('/nav3') ? 'active' : ''}`}>nav3</h1>
             </div>
             <div className='col-span-1 flex justify-end gap-16 items-center'>
                 <div>1</div>

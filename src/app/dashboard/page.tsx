@@ -1,14 +1,16 @@
 'use client'
 import Button from '@/components/ui/button/Button'
+import { IBuilding } from '@/interfaces/interface';
 import rolesFilter from '@/lib/useRoles';
 import { getBuildings } from '@/services/buildigns/getBuildings';
 import Image from 'next/image'
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 
 
 
 const Dashboard = () => {
-  const [buildings, setBuildings] = useState<any[]>([]);
+  const [buildings, setBuildings] = useState<IBuilding[]>([]);
   const [loading, setLoading] = useState(true);
   const {hasrole} = rolesFilter();
 
@@ -55,6 +57,9 @@ const Dashboard = () => {
 
         <div className='w-full grid grid-cols-2 grid-rows-2 gap-8'>
           {buildings.map((building) => (
+            <Link 
+            key={building.id}
+            href={`/dashboard/buildings/${building?.id}`}>
             <div 
             className='lg:col-span-1 row-span-1 col-span-2 border-4 border-white bg-red-300 w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
             key={building?.id}>
@@ -71,6 +76,7 @@ const Dashboard = () => {
                 </div>
               </div>
             </div>
+            </Link>
           ))}
         </div>
       </div>
