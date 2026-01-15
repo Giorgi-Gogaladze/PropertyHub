@@ -11,10 +11,11 @@ interface IInputProps {
     placeholder?: string;
     value?: string;
     font?: number;
+    blackText?: boolean;
     onChange?: (e:React.ChangeEvent<HTMLInputElement>) => void   
 }
 
-const Input = ({title, name, type='text', width=620, icon, font=20, placeholder, value, onChange}: IInputProps) => {
+const Input = ({title, name, type='text', width=620, icon, font=20, placeholder, value, onChange, blackText}: IInputProps) => {
     const [showPass, setShowPass] = useState<boolean>(false);
 
   return (
@@ -27,7 +28,7 @@ const Input = ({title, name, type='text', width=620, icon, font=20, placeholder,
         value={value}
         onChange={onChange}
         style={{ width: `${width}px`, fontSize:`${font}px`}}
-        className='h-14 border-white bg-white px-5 m-0 outline-none rounded-lg'
+            className={`h-14 border-white bg-white px-5 m-0 outline-none rounded-lg ${blackText ? 'text-black': ''}`}
         /> 
          {icon && (
                 <div

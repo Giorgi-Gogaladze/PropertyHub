@@ -1,4 +1,5 @@
 'use client'
+import CreateBuildingModal from '@/components/CreateBuildingModal';
 import Button from '@/components/ui/button/Button'
 import { IBuilding } from '@/interfaces/interface';
 import rolesFilter from '@/lib/useRoles';
@@ -11,6 +12,7 @@ import React, { useEffect, useState } from 'react'
 
 const Dashboard = () => {
   const [buildings, setBuildings] = useState<IBuilding[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const {hasrole} = rolesFilter();
 
@@ -45,13 +47,15 @@ const Dashboard = () => {
 
   if(allowed){
   return (
-      <section className='page pr-0 pl-0 '>
+    <>
+      <section className='page pr-0 pl-0'>
       <div className='flex flex-col gap-10'>
         <div className='flex justify-between h-50 items-center'>
           <h1 className='text-6xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Buildings List</h1>
           <Button
           title='Create Building'
           width={300}
+          onClick={() => setIsModalOpen(true)}
            />
         </div>
 
@@ -81,8 +85,13 @@ const Dashboard = () => {
         </div>
       </div>
     </section> 
-  )
+    {isModalOpen && (
+    <CreateBuildingModal
+    onClose={() => setIsModalOpen(false)} />
+    )}
+  </>
+)}
 }
-}
+
 
 export default Dashboard

@@ -27,3 +27,7 @@ export interface IBuilding {
     address?: string;
     createdAt?: string;
 }
+export interface ICreateBuildingBody {
+    name: string;
+    address: string;
+}
