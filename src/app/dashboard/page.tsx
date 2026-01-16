@@ -6,6 +6,7 @@ import rolesFilter from '@/lib/useRoles';
 import { getBuildings } from '@/services/buildigns/getBuildings';
 import Image from 'next/image'
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 
 
@@ -15,6 +16,7 @@ const Dashboard = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const {hasrole} = rolesFilter();
+  const pathname = usePathname();
 
   useEffect(() => {
   let cancelled = false;
@@ -59,13 +61,21 @@ const Dashboard = () => {
            />
         </div>
 
+        <div className='w-full h-18 bg-white shadow-2xl rounded-2xl border border-gray-200 flex items-center justify-around'>
+          <Link href='/dashboard'><div className={`nav ${pathname.startsWith('/dashboard') ? 'active' : ''}`}>Buildings Overview</div></Link>
+          <Link href='/dashboard/units'><div className={`nav ${pathname.startsWith('/dashboard/units') ? 'active' : ''}`}>Units</div></Link>
+          <Link href='/dashboard/residents'><div className={`nav ${pathname.startsWith('/dashboard/residents') ? 'active' : ''}`}>Residents</div></Link>
+          <Link href='/dashboard/tickets'><div className={`nav ${pathname.startsWith('/dashboard/tickets') ? 'active' : ''}`}>Tickets</div></Link>
+          <Link href='/dashboard/comunity-fed'><div className={`nav ${pathname.startsWith('/dashboard/comunity-fed') ? 'active' : ''}`}>Comunity Fed</div></Link>
+        </div>
+
         <div className='w-full grid grid-cols-2 grid-rows-2 gap-8'>
           {buildings.map((building) => (
             <Link 
             key={building.id}
             href={`/dashboard/buildings/${building?.id}`}>
             <div 
-            className='lg:col-span-1 row-span-1 col-span-2 border-4 border-white bg-red-300 w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
+            className='lg:col-span-1 row-span-1 col-span-2 border-4 border-white w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
             key={building?.id}>
               <Image
               src='/images/sunset-apartment1.jpg'

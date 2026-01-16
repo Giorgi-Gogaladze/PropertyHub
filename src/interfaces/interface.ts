@@ -31,3 +31,11 @@ export interface ICreateBuildingBody {
     name: string;
     address: string;
 }
+
+export interface IBuildingUnit {
+    id?: string;
+    buildingId?: string;
+    unitNumber?: string;
+    floor?: number;
+    createdAt?: string;
+}

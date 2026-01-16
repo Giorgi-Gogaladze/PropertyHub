@@ -21,22 +21,24 @@ export async function GET(
                 Authorization: `Bearer ${accessToken}`,
             }
         })
-        if (!res.ok) {
-            if (res.status === 403) {
-                return NextResponse.json({ message: 'forbidden' }, { status: 403 });
-             }
+        if (res.status === 403) {
+      return NextResponse.json({ message: "forbidden" }, { status: 403 });
+    }
 
-         if (res.status === 404) {
-            return NextResponse.json({ message: 'building not found' }, { status: 404 });
-        }
+    if (res.status === 404) {
+      return NextResponse.json({ message: "building not found" }, { status: 404 });
+    }
 
+    if (!res.ok) {
       return NextResponse.json(
-        { message: 'failed to fetch building' },
+        { message: "failed to fetch building" },
         { status: res.status }
       );
     }
+
     const data = await res.json()
-    return NextResponse.json({building: data})
+    return NextResponse.json({building: data});
+    
     } catch (error) {
         return NextResponse.json({ message: 'server error' }, { status: 500 })
     }

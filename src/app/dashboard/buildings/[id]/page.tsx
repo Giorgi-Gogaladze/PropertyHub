@@ -1,16 +1,22 @@
 'use client'
-import { IBuilding } from '@/interfaces/interface'
+import { IBuilding, IBuildingUnit } from '@/interfaces/interface'
+import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
+import { getBuildingUnits } from '@/services/buildigns/getBuildingUnits';
 import Image from 'next/image';
 import React, { use, useEffect, useState } from 'react'
 
 const page = ({params}: {params: Promise<{id: string}>}) => {
     const [building, setBuilding] = useState<IBuilding>();
+    const [units, setUnist] = useState<IBuildingUnit[] | []>([])
     const [isLoading, setIsLoading] = useState<boolean>(true);
-    const {id} = use(params)
+    const {id} = use(params);
+    const {hasrole} = useRoles()
+    const allowed = hasrole('super_admin')
 
     useEffect(() => {
         getBuilding(id).then((data) => setBuilding(data));
+        getBuildingUnits(id).then((data) => setUnist(data));
         setIsLoading(false)
     }, [id]);
 
@@ -40,6 +46,11 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                 </div>
         </div>
     </div>
+    {allowed && (
+        <div>
+            has role
+        </div>
+    )}
     </section>
   )
 }

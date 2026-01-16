@@ -84,3 +84,27 @@ body {
 .nav_heading.active::after{
   width: 100%;
 }
+
+.nav {
+  position: relative;
+  cursor: pointer;
+  color: var(--dark-gray-text);
+  font-size: 20px;
+  font-weight: 600;
+  transition: ease-in-out 300ms;
+}
+.nav::after {
+  content: '';
+  position: absolute;
+  width:0;
+  background: #002aff;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  transition: width 0.3s ease-in-out;
+  border-radius: 2px;
+}
+.nav:hover::after,
+.nav.active::after{
+  width: 100%;
+}
