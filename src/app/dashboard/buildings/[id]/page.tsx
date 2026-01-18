@@ -1,10 +1,12 @@
 'use client'
+import CreateUnit from '@/components/CreateUnit';
 import { IBuilding, IBuildingUnit } from '@/interfaces/interface'
 import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
 import { getBuildingUnits } from '@/services/buildigns/getBuildingUnits';
 import Image from 'next/image';
 import React, { use, useEffect, useState } from 'react'
+import { MdApartment } from 'react-icons/md';
 
 const page = ({params}: {params: Promise<{id: string}>}) => {
     const [building, setBuilding] = useState<IBuilding>();
@@ -12,7 +14,7 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const {id} = use(params);
     const {hasrole} = useRoles()
-    const allowed = hasrole('super_admin')
+    const allowed = hasrole('building_admin','super_admin', 'manager')
 
     useEffect(() => {
         getBuilding(id).then((data) => setBuilding(data));
@@ -25,12 +27,12 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
 
   return (
     <section className="page">
-    <div className='flex flex-col gap-10'>
+    <div className='flex flex-col'>
         <div className='flex justify-start h-50 items-center'>
           <h1 className='text-6xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Detail</h1>
         </div>
         <div 
-        className='lg:col-span-1 row-span-1 col-span-2 border-4 border-white w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
+        className='lg:col-span-1 mt-5 row-span-1 col-span-2 border-4 border-white w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
         key={building?.id}>
             <Image
             src='/images/apartment.jpeg'
@@ -45,12 +47,33 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                     </div>
                 </div>
         </div>
-    </div>
-    {allowed && (
-        <div>
-            has role
+        <div className='flex justify-start h-50 items-center'>
+          <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
         </div>
-    )}
+        <div className='grid grid-cols-5 gap-4'>
+            <main className='col-span-3 mb-40'>
+                <div className='h-20 flex items-center justify-between px-3 bg-gray-200 border border-gray-300 text-2xl font-semibold'>
+                    <div>unit</div>
+                    <div>Unit Number</div>
+                    <div>Floor</div>
+                </div>
+                <div>
+                    {units ? (
+                    <div>{units.map((unit) => (
+                        <div key={unit.id} className='w-full h-20 flex items-center justify-between px-3 border font-bold border-gray-300 text-2xl text-(--dark-gray-text)'>
+                            <div><MdApartment /></div>
+                            <div>{unit.floor}</div>
+                            <div>{unit.unitNumber}</div>
+                        </div>
+                    ))}</div>
+                    ) : (
+                    <div>no units for that building</div>
+                )}
+                </div>
+            </main>
+            {building?.id && <CreateUnit buildingId={building.id} />}
+        </div>
+    </div>
     </section>
   )
 }

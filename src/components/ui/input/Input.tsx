@@ -27,7 +27,7 @@ const Input = ({title, name, type='text', width=620, icon, font=20, placeholder,
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        style={{ width: `${width}px`, fontSize:`${font}px`}}
+        style={{ width: `${width}px`, fontSize:`${font}px`,}}
             className={`h-14 border-white bg-white px-5 m-0 outline-none rounded-lg ${blackText ? 'text-black': ''}`}
         /> 
          {icon && (
