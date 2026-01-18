@@ -4,15 +4,17 @@ import Input from './ui/input/Input'
 import Button from './ui/button/Button'
 import Image from 'next/image'
 import { createUnits } from '@/services/buildigns/createUnit'
+import { IBuildingUnit } from '@/interfaces/interface'
 interface Prop {
   buildingId: string;
+  onUnitCreate: (newUnit: IBuildingUnit) => void; 
 }
 type UnitFormData = {
   floor: number | null;
   unitNumber: string;
 };
 
-const CreateUnit:React.FC<Prop> = ({buildingId}) => {
+const CreateUnit:React.FC<Prop> = ({buildingId, onUnitCreate}) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [success, setSuccess] = useState<boolean>(false);
   const [data, setData] = useState<UnitFormData>({
@@ -37,9 +39,10 @@ const CreateUnit:React.FC<Prop> = ({buildingId}) => {
     if(unit){
       setSuccess(true);
 
+      onUnitCreate(unit.units[0]);
       setTimeout(() => {
         setSuccess(false);
-      }, 1200);
+      }, 1500);
     }else {
       alert('failed to create unit')
     }

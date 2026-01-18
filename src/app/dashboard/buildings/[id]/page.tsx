@@ -71,7 +71,12 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                 )}
                 </div>
             </main>
-            {building?.id && <CreateUnit buildingId={building.id} />}
+            {building?.id && 
+            <CreateUnit 
+            buildingId={building.id}
+            onUnitCreate ={(newUnit) => setUnist((prevUnit) => [...prevUnit, newUnit])}
+            />
+            }
         </div>
     </div>
     </section>
