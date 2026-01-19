@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import {  NextResponse } from "next/server";
 
 export async function POST() {
@@ -31,7 +31,7 @@ export async function POST() {
 
         cookieStore.set('accessToken', accessToken, {
             httpOnly: true,
-            sameSite: 'none',
+            sameSite: 'lax',
             path: '/',
             secure: process.env.NODE_ENV === 'production'
         });
