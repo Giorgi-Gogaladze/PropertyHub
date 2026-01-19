@@ -2,7 +2,9 @@
 import Button from '@/components/ui/button/Button'
 import Input from '@/components/ui/input/Input'
 import { membershipRoles, RoleInBuilding, Status, statusValues } from '@/enums/role.enum'
+import { assignUserToUnit } from '@/services/buildigns/assignUserToUnit'
 import Image from 'next/image'
+import { useParams } from 'next/navigation'
 import React, { useState } from 'react'
 import { RiArrowDownSLine } from 'react-icons/ri'
 
@@ -10,6 +12,9 @@ const page = () => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isRoleModalOpen, setIsRoleModalOpen] = useState<boolean>(false);
     const [isStatusModalOpen, setIsStatusModalOpen] = useState<boolean>(false);
+    const [success, setSuccess] = useState<boolean>(false);
+    const params = useParams();
+    const buildingId = params.buildingId as string;
     const [formData, setFromData] = useState<{
             userId: string
             unitId: string
@@ -43,6 +48,36 @@ const page = () => {
               setFromData((prev) => ({...prev, [name]: value}))
             }
 
+        const handleSubmit = async () => {
+            if (!formData.unitId || !formData.userId) return;
+
+            setIsLoading(true);
+
+            const membership = await assignUserToUnit(buildingId, {
+                unitId: formData.unitId,
+                userId: formData.userId,
+                status: formData.status,
+                roleInBuilding: formData.roleInBuilding,
+            });
+
+            setIsLoading(false);
+
+            setFromData({
+                userId: '',
+                unitId: '',
+                status: Status.pending,
+                roleInBuilding: RoleInBuilding.resident,
+            });
+
+            if (membership) {
+                setSuccess(true);
+                setTimeout(() => setSuccess(false), 1500);
+            } else {
+                alert('failed to assign user to unit');
+            }
+        };
+
+
   return (
     <div className='page'>
         <div className='flex flex-col gap-20'>
@@ -58,7 +93,10 @@ const page = () => {
                     fill
                     className='object-cover h-full -z-10'
                     />
-                    <div className='flex flex-col items-start justify-around gap-10 p-12'>
+                    {success ? (
+                        <h1 className='absolute inset-0 w-full h-full z-20 text-green-600 text-4xl font-bold flex items-center justify-center'>User assaigned created successfully!</h1>
+                    ) : (
+                        <div className='flex flex-col items-start justify-around gap-10 p-12'>
                         <h1 className='text-white font-bold text-4xl'>Assign unit to user</h1>
 
                          <Input 
@@ -125,8 +163,10 @@ const page = () => {
                         loadingTitle='Creating Unit...'
                         title='Assign Unit'
                         isLoading={isLoading}
+                        onClick={handleSubmit}
                         />
                     </div>
+                    )}
                 </div>
 
                 <div className='col-span-3'>2</div>
