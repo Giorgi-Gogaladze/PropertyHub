@@ -1,4 +1,4 @@
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import {  NextResponse } from "next/server";
 
 export async function POST() {
@@ -21,6 +21,8 @@ export async function POST() {
 
         if(!response.ok){
             console.log('refresh response status:', response.status);
+            cookieStore.delete('accessToken');
+            cookieStore.delete('refreshToken');
             return NextResponse.json(
             {message: 'refreshtoken is invalid'},
             {status: 401}

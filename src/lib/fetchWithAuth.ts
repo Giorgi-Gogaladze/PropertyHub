@@ -23,14 +23,19 @@ export async function fetchWithAuth(
             credentials: 'include'
         })
         .then(res => {
-            if(!res.ok) throw new Error('refresh failed');
+            if(!res.ok){ 
+                refreshPromise = null;
+                throw new Error('refresh failed');}
         })
         refreshPromise.finally(() => {isRefreshing = false})
     }
     try {
         await refreshPromise
     } catch (error) {
-        throw new Error('session expired')
+        if(typeof window !== 'undefined'){
+            window.location.replace('/auth');
+        }
+        return new Response(null, { status: 401, statusText: 'Expired' });
     }
 
     return fetch(input, {

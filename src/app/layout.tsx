@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Lato } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import { cookies } from "next/headers";
-import UserBootstrap from "@/userBootstrap";
+import UserBootstrap from "../UserBootstrap";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 const lato = Lato({
   subsets: ['latin'],
@@ -29,8 +29,9 @@ export default async function RootLayout({
     <html lang="en">
       <body className={`${lato.className} flex flex-col`} >
         <UserBootstrap>
-          <Navbar/>
+          <LayoutWrapper>
           {children}
+        </LayoutWrapper>
         </UserBootstrap>
       </body>
     </html>

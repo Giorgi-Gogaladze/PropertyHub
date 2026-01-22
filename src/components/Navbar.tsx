@@ -1,6 +1,6 @@
 'use client'
 import Image from 'next/image'
-import React, {  useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import logo from '../../public/images/Icon.png'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -8,20 +8,11 @@ import userImage from '../../public/images/user_image.jpg'
 import { MdLogout } from 'react-icons/md'
 import { handleLogout } from '@/services/auth/logout'
 import {  useUserStore } from '@/stores/userStore'
-import { userProfile } from '@/services/auth/userProfile'
 
 const Navbar = () => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const pathname = usePathname();
-    const {user, setUser} = useUserStore();
-
-    useEffect(() => {
-        const loadUser = async () => {
-            const  user = await userProfile();
-            setUser(user);
-        };
-        loadUser()
-    }, [setUser])
+    const {user} = useUserStore();
 
   return (
     <nav className='w-full h-22 bg-white shadow-xl  px-16 py-3 z-20'>
