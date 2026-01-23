@@ -1,8 +1,9 @@
 'use client'
-import { IPendingMembership, IPendingMembershipsResponse } from '@/interfaces/interface'
+import { IPendingMembership } from '@/interfaces/interface'
 import { pendingMemberships } from '@/services/buildigns/pendingMemberships';
 import React, { useEffect, useState } from 'react'
 import Button from './ui/button/Button';
+import { verifyMemberships } from '@/services/buildigns/verifyMemberships';
 type Props = {
     buildingId: string
 }
@@ -10,7 +11,7 @@ type Props = {
 
 const PendingMemberships:React.FC<Props> = ({buildingId}) => {
     const [data, setData] = useState<IPendingMembership[]>([]);
-    const [idLoading, setIsLoading] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
 
     useEffect(() => {
         const fetchPendings = async() => {
@@ -28,6 +29,16 @@ const PendingMemberships:React.FC<Props> = ({buildingId}) => {
         
     }, []);
 
+    const handleVerify = async (membershipId: string) => {
+        try {
+            await verifyMemberships(buildingId, membershipId);
+            setData((prev)=> prev.filter((d) => d.id !== membershipId));
+            alert('user verified successfully');
+        } catch (error: any) {
+            alert(error?.message)
+        }
+    }
+
 
   return (
     <>
@@ -43,7 +54,9 @@ const PendingMemberships:React.FC<Props> = ({buildingId}) => {
                 className='w-full h-20 border border-gray-300 flex justify-between items-center px-4 text-2xl text-(--dark-gray-text)'
                 key={pending.id}>
                     <div>{pending.userId}</div>
-                    <Button />
+                    <Button
+                    title='Verify'
+                    onClick={() => handleVerify(pending?.id)} />
                 </div>
             ))}
         </div>
