@@ -3,10 +3,11 @@ import { cookies } from 'next/headers';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { buildingId: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { buildingId } = params;
+    const { id } =  await params;
+    const buildingId = id;
     const cookieStore = await cookies();
     const accessToken = cookieStore.get('accessToken')?.value;
 
@@ -28,7 +29,7 @@ export async function POST(
     }
 
     const response = await fetch(
-      `https://techgazzeta.org/iam/buildings/${buildingId}/memberships`,
+      `https://techgazzeta.org/buildings/${buildingId}/memberships`,
       {
         method: 'POST',
         headers: {

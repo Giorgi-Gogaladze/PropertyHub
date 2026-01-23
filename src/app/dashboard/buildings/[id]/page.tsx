@@ -7,7 +7,6 @@ import { getBuildingUnits } from '@/services/buildigns/getBuildingUnits';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { use, useEffect, useState } from 'react'
-import { GoMoveToEnd } from 'react-icons/go';
 import { MdApartment } from 'react-icons/md';
 
 const page = ({params}: {params: Promise<{id: string}>}) => {
@@ -30,14 +29,8 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
   return (
     <section className="page">
     <div className='flex flex-col'>
-        <div className='flex justify-between h-50 items-center'>
+        <div className='flex justify-start h-50 items-center'>
           <h1 className='text-6xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Detail</h1>
-          <Link href={`/dashboard/buildings/${building.id}/memberships`} >
-            <span className='flex items-center gap-2 cursor-pointer'>
-                <h1 className='text-4xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Go To Memberships</h1>
-                <GoMoveToEnd className='text-4xl font-bold' />
-            </span>
-          </Link>
         </div>
         <div 
         className='lg:col-span-1 mt-5 row-span-1 col-span-2 border-4 border-white w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
@@ -68,11 +61,15 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                 <div>
                     {units ? (
                     <div>{units.map((unit) => (
-                        <div key={unit.id} className='w-full h-20 flex items-center justify-between px-3 border font-bold border-gray-300 text-2xl text-(--dark-gray-text)'>
+                        <Link
+                        href={`/dashboard/buildings/${building.id}/memberships?unitId=${unit.id}`}
+                        key={unit.id}>
+                        <div  className='w-full h-20 flex items-center justify-between px-3 border font-bold border-gray-300 text-2xl text-(--dark-gray-text) cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-200'>
                             <div><MdApartment /></div>
                             <div>{unit.floor}</div>
                             <div>{unit.unitNumber}</div>
                         </div>
+                        </Link>
                     ))}</div>
                     ) : (
                     <div>no units for that building</div>

@@ -4,7 +4,7 @@ import Input from '@/components/ui/input/Input'
 import { membershipRoles, RoleInBuilding, Status, statusValues } from '@/enums/role.enum'
 import { assignUserToUnit } from '@/services/buildigns/assignUserToUnit'
 import Image from 'next/image'
-import { useParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import React, { useState } from 'react'
 import { RiArrowDownSLine } from 'react-icons/ri'
 
@@ -13,16 +13,20 @@ const page = () => {
     const [isRoleModalOpen, setIsRoleModalOpen] = useState<boolean>(false);
     const [isStatusModalOpen, setIsStatusModalOpen] = useState<boolean>(false);
     const [success, setSuccess] = useState<boolean>(false);
+    const searchParams = useSearchParams();
     const params = useParams();
-    const buildingId = params.buildingId as string;
+
+    const buildingId = params.id as string;
+    const unitIdFromQuery = searchParams.get('unitId');
+
     const [formData, setFromData] = useState<{
             userId: string
-            unitId: string
+            unitId: string | null
             status: Status
             roleInBuilding: RoleInBuilding
         }>({
             userId: '',
-            unitId: '',
+            unitId: unitIdFromQuery,
             status: Status.pending,
             roleInBuilding: RoleInBuilding.resident
         });
@@ -98,12 +102,6 @@ const page = () => {
                     ) : (
                         <div className='flex flex-col items-start justify-around gap-10 p-12'>
                         <h1 className='text-white font-bold text-4xl'>Assign unit to user</h1>
-
-                         <Input 
-                        placeholder='Unit Id...'
-                        name='unitId'
-                        value={formData.unitId} 
-                        onChange={handleChange}/>
 
                         <Input 
                         placeholder='User Id...'
