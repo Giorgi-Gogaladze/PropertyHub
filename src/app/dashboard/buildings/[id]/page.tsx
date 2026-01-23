@@ -1,9 +1,10 @@
 'use client'
 import CreateUnit from '@/components/CreateUnit';
-import { IBuilding, IBuildingUnit } from '@/interfaces/interface'
+import { IBuilding, IBuildingUnit, IPendingMembership } from '@/interfaces/interface'
 import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
 import { getBuildingUnits } from '@/services/buildigns/getBuildingUnits';
+import { getMyMembership } from '@/services/buildigns/getMyMembership';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { use, useEffect, useState } from 'react'
@@ -11,16 +12,35 @@ import { MdApartment } from 'react-icons/md';
 
 const page = ({params}: {params: Promise<{id: string}>}) => {
     const [building, setBuilding] = useState<IBuilding>();
-    const [units, setUnist] = useState<IBuildingUnit[] | []>([])
+    const [units, setUnist] = useState<IBuildingUnit[] | []>([]);
+    const [status, setStatus] = useState<IPendingMembership>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const {id} = use(params);
     const {hasrole} = useRoles()
     const allowed = hasrole('building_admin','super_admin', 'manager')
 
     useEffect(() => {
-        getBuilding(id).then((data) => setBuilding(data));
-        getBuildingUnits(id).then((data) => setUnist(data));
-        setIsLoading(false)
+       const loadPageData = async () => {
+        try {
+            setIsLoading(true);
+            const [buildingData, unitsData, membershipData] = await Promise.all([
+                getBuilding(id),
+                getBuildingUnits(id),
+                getMyMembership(id).catch(() => ({ status: 'none' })) 
+            ]);
+
+            setBuilding(buildingData);
+            setUnist(unitsData);
+            setStatus(membershipData);
+        } catch (error) {
+            console.error("Error loading building page:", error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    if (id) loadPageData();
+
     }, [id]);
 
     if (isLoading) return <p>Loading building...</p>;
@@ -29,8 +49,12 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
   return (
     <section className="page">
     <div className='flex flex-col'>
-        <div className='flex justify-start h-50 items-center'>
+        <div className='flex justify-between h-50 items-center'>
           <h1 className='text-6xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Detail</h1>
+          <div className='flex w-100 h-full justify-center items-center gap-3.5 text-2xl'>
+            <span>My membership Status</span>
+            <span className={`${status?.status === 'verified' ? 'text-green-500' : 'text-red-500'}`}>{status?.status}</span>
+          </div>
         </div>
         <div 
         className='lg:col-span-1 mt-5 row-span-1 col-span-2 border-4 border-white w-full overflow-hidden rounded-3xl relative cursor-pointer transition transform duration-300 hover:scale-102 '
