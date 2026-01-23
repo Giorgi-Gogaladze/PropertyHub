@@ -167,7 +167,7 @@ const page = () => {
                     )}
                 </div>
 
-                <div className='col-span-3'>2</div>
+                <div className='col-span-3'>Pending Memberships</div>
             </div>
         </div>
     </div>

@@ -39,3 +39,17 @@ export interface IBuildingUnit {
     floor?: number;
     createdAt?: string;
 }
+
+export interface IPendingMembership {
+  id?: string;
+  buildingId?: string;
+  unitId?: string;
+  userId?: string;
+  status?: 'pending' | 'verified' | 'rejected';
+  roleInBuilding?: 'resident' | 'admin';
+  createdAt?: string;
+  verifiedAt?: string | null;
+}
+export interface IPendingMembershipsResponse {
+    memberships: IPendingMembership[]
+}
