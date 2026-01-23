@@ -14,6 +14,7 @@ const page = () => {
     const [isRoleModalOpen, setIsRoleModalOpen] = useState<boolean>(false);
     const [isStatusModalOpen, setIsStatusModalOpen] = useState<boolean>(false);
     const [success, setSuccess] = useState<boolean>(false);
+
     const searchParams = useSearchParams();
     const params = useParams();
 
@@ -169,8 +170,11 @@ const page = () => {
                 </div>
 
                 <div className='col-span-3'>
-                    <PendingMemberships buildingId = {buildingId} />
+                    <PendingMemberships 
+                    buildingId = {buildingId}
+                    unitIdFromQuery={unitIdFromQuery ?? ''} />
                 </div>
+
             </div>
         </div>
     </div>
