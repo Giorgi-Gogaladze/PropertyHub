@@ -1,4 +1,5 @@
 'use client'
+import PendingMemberships from '@/components/PendingMemberships'
 import Button from '@/components/ui/button/Button'
 import Input from '@/components/ui/input/Input'
 import { membershipRoles, RoleInBuilding, Status, statusValues } from '@/enums/role.enum'
@@ -88,7 +89,7 @@ const page = () => {
             <div className='flex justify-start h-35 items-center'>
                 <h1 className='text-black font-bold text-4xl'>Memberships</h1>
             </div>
-            <div className='grid grid-cols-5'>
+            <div className='grid grid-cols-5 gap-30'>
 
                 <div className='col-span-2 h-200 relative rounded-3xl overflow-hidden pr-14'>
                     <Image
@@ -167,7 +168,9 @@ const page = () => {
                     )}
                 </div>
 
-                <div className='col-span-3'>Pending Memberships</div>
+                <div className='col-span-3'>
+                    <PendingMemberships buildingId = {buildingId} />
+                </div>
             </div>
         </div>
     </div>
