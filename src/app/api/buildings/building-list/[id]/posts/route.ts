@@ -47,13 +47,13 @@ export async function POST(
 }
 
 
-export async function  GET(
+export async function GET(
     req: NextRequest,
     {params}: {params: Promise<{id: string}>}
 ) {
     try {
         const {id} = await params;
-        const builldingId = id;
+        const buildingId = id;
         const { searchParams } = new URL(req.url);
         const limit = searchParams.get('limit') || '50';
         const offset = searchParams.get('offset') || '0';
@@ -65,7 +65,7 @@ export async function  GET(
             return NextResponse.json({ message: 'unauthenticated' }, { status: 401 });
         }
 
-        const res = await fetch(`https://techgazzeta.org/community/buildings/${builldingId}/posts?limit=${limit}&offset=${offset}`, {
+        const res = await fetch(`https://techgazzeta.org/community/buildings/${buildingId}/posts?limit=${limit}&offset=${offset}`, {
             method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

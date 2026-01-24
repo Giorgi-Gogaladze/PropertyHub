@@ -1,6 +1,7 @@
 'use client'
 import { Iposts } from '@/interfaces/interface';
 import { getBuildingPosts } from '@/services/buildigns/getBuildingPosts';
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 import { TfiArrowCircleDown } from 'react-icons/tfi'
 type Params = {
@@ -41,12 +42,15 @@ const ListPosts:React.FC<Params> = ({buildingId}) => {
                    {posts.length ? 
                    (<>
                    {posts.map((post) => (
-                    <div
+                    <Link 
                     key={post?.id}
-                    className='flex flex-col items-start justify-center'>
-                        <h1>Title: {post.title}</h1>
-                        <p>Content: {post.content}</p>
-                    </div>
+                    href={`/dashboard/buildings/${buildingId}/post/${post.id}`}>
+                        <div
+                        className='flex flex-col items-start justify-center'>
+                            <h1>Title: {post.title}</h1>
+                            <p>Content: {post.content}</p>
+                        </div>
+                    </Link>
                    ) )}
                    </>)
                     : 
