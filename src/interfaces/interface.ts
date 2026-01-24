@@ -58,3 +58,14 @@ export interface ICreatePost {
     title: string;
     content: string;
 }
+
+export interface Iposts {
+  id: string;
+  buildingId: string;
+  userId: string;
+  title: string;
+  content: string;
+  status: 'active' | 'inactive' | 'archived';
+  createdAt: string; 
+  updatedAt: string; 
+}

@@ -1,6 +1,7 @@
 'use client'
 import CreatePostModal from '@/components/CreatePostModal';
 import CreateUnit from '@/components/CreateUnit';
+import ListPosts from '@/components/ListPosts';
 import Button from '@/components/ui/button/Button';
 import { IBuilding, IBuildingUnit, IPendingMembership } from '@/interfaces/interface'
 import useRoles from '@/lib/useRoles';
@@ -56,8 +57,8 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
         <div className='flex justify-between h-50 items-center'>
           <h1 className='text-6xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Detail</h1>
           <div className='flex w-100 h-full justify-center items-center gap-3.5 text-2xl'>
-            <span>My membership Status</span>
-            <span className={`${status?.status === 'verified' ? 'text-green-500' : 'text-red-500'}`}>{status?.status}</span>
+            <span>My membership Status:</span>
+            <span className={`  px-5 py-2 rounded-sm border ${status?.status === 'verified' ? 'text-green-700 bg-green-300 border-green-700' : 'text-red-700 bg-red-300 border-red-700'}`}>{status?.status}</span>
           </div>
         </div>
         <div 
@@ -76,7 +77,7 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                     </div>
                 </div>
         </div>
-        <div>comments</div>
+        <ListPosts buildingId={id} />
         <div className='flex justify-between h-50 items-center'>
           <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
           <Button
