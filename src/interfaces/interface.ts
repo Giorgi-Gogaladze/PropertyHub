@@ -53,3 +53,8 @@ export interface IPendingMembership {
 export interface IPendingMembershipsResponse {
     memberships: IPendingMembership[]
 }
+
+export interface ICreatePost {
+    title: string;
+    content: string;
+}

@@ -55,7 +55,7 @@ const Navbar = () => {
                         {isModalOpen && (
                             <div 
                             onMouseLeave={() => setIsModalOpen(false)}
-                            className='absolute -bottom-51 right-0 w-90 h-40 bg-white border shadow-2xl border-gray-200 rounded-2xl flex flex-col'>
+                            className='absolute -bottom-51 right-0 w-90 h-40 bg-white border shadow-2xl border-gray-200 rounded-2xl flex flex-col z-30'>
                                 <div className='border-b border-gray-200 p-3'>
                                     <div className='flex gap-3'>
                                     <div className='w-18 h-18 rounded-full overflow-hidden flex text-black'>

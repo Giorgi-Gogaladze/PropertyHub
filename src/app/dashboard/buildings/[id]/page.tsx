@@ -1,5 +1,7 @@
 'use client'
+import CreatePostModal from '@/components/CreatePostModal';
 import CreateUnit from '@/components/CreateUnit';
+import Button from '@/components/ui/button/Button';
 import { IBuilding, IBuildingUnit, IPendingMembership } from '@/interfaces/interface'
 import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
@@ -15,9 +17,11 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
     const [units, setUnist] = useState<IBuildingUnit[] | []>([]);
     const [status, setStatus] = useState<IPendingMembership>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isPostModalOpen, setIsPostModalOpen] = useState<boolean>(false);
     const {id} = use(params);
     const {hasrole} = useRoles()
-    const allowed = hasrole('building_admin','super_admin', 'manager')
+    const allowed = hasrole('building_admin','super_admin', 'manager');
+     
 
     useEffect(() => {
        const loadPageData = async () => {
@@ -72,8 +76,14 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                     </div>
                 </div>
         </div>
-        <div className='flex justify-start h-50 items-center'>
+        <div>comments</div>
+        <div className='flex justify-between h-50 items-center'>
           <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
+          <Button
+          title='Create Post'
+          loadingTitle='Creating Post...'
+          onClick={() => setIsPostModalOpen((prev) => !prev)} 
+          />
         </div>
         <div className='grid grid-cols-5 gap-4'>
             <main className='col-span-3 mb-40'>
@@ -108,6 +118,11 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
             }
         </div>
     </div>
+    {isPostModalOpen && (
+        <CreatePostModal 
+        setIsPostModalOpen={setIsPostModalOpen}
+        buildingId={id} />
+    )}
     </section>
   )
 }
