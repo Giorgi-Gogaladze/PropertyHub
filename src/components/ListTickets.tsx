@@ -3,15 +3,17 @@ import React, { SetStateAction, useState } from 'react'
 import { TfiArrowCircleDown } from 'react-icons/tfi'
 import Button from './ui/button/Button'
 import Link from 'next/link'
+import { ITicketResp } from '@/interfaces/interface'
 const arr: any = []
 type Params = {
     buildingId: string;
     setIsTicketModalOpen: React.Dispatch<SetStateAction<boolean>>;
+    tickets: ITicketResp[];
 }
 
-const ListTickets: React.FC<Params> = ({buildingId, setIsTicketModalOpen}) => {
+const ListTickets: React.FC<Params> = ({buildingId, setIsTicketModalOpen, tickets}) => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-    
+
   return (
     <main className='w-full h-auto'>
             <div className=' my-10 flex flex-col gap-8'>
@@ -34,16 +36,16 @@ const ListTickets: React.FC<Params> = ({buildingId, setIsTicketModalOpen}) => {
                 </div>
                 {isModalOpen && (
                     <div className='w-full h-auto border border-gray-200 rounded-xl p-3'>
-                       {arr.length ? 
+                       {tickets.length ? 
                        (<>
-                       {arr.map((post: any) => (
+                       {tickets.map((tics: any) => (
                         <Link 
-                        key={post?.id}
-                        href={`/dashboard/buildings/${buildingId}/post/${post.id}`}>
+                        key={tics?.id}
+                        href={`/dashboard/buildings/${buildingId}/post/${tics.id}`}>
                             <div
                             className='flex flex-col items-start justify-center'>
-                                <h1>Title: {post.title}</h1>
-                                <p>Content: {post.content}</p>
+                                <h1>Title: {tics.title}</h1>
+                                <p>Content: {tics.content}</p>
                             </div>
                         </Link>
                        ) )}

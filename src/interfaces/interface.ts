@@ -78,3 +78,17 @@ export interface ITicketData {
 }
 
 
+export interface ITicketResp {
+  id: string;
+  buildingId: string;
+  unitId: string;
+  createdByUserId: string;
+  title: string;
+  description: string;
+  category: 'maintenance' | 'repair' | 'complaint' | 'other';
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  status: string; 
+  assignedToUserId: string | null;
+  createdAt: string; 
+  updatedAt: string; 
+}

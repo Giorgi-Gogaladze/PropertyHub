@@ -4,7 +4,7 @@ import CreateTicketModal from '@/components/CreateTicketModal';
 import CreateUnit from '@/components/CreateUnit';
 import ListPosts from '@/components/ListPosts';
 import ListTickets from '@/components/ListTickets';
-import { IBuilding, IBuildingUnit, IPendingMembership } from '@/interfaces/interface'
+import { IBuilding, IBuildingUnit, IPendingMembership, ITicketData, ITicketResp } from '@/interfaces/interface'
 import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
 import { getBuildingUnits } from '@/services/buildigns/getBuildingUnits';
@@ -21,6 +21,7 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isPostModalOpen, setIsPostModalOpen] = useState<boolean>(false); 
     const [isTicketModalOpen, setIsTicketModalOpen] = useState<boolean>(false);
+    const [tickets, setTickets] = useState<ITicketResp[]>([]);
     const {id} = use(params);
     const {hasrole} = useRoles()
     const allowed = hasrole('building_admin','super_admin', 'manager');
@@ -86,6 +87,7 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
         <ListTickets
         buildingId={id}
         setIsTicketModalOpen={setIsTicketModalOpen}
+        tickets={tickets}
          />
         <div className='flex justify-start h-50 items-center'>
           <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
@@ -131,7 +133,8 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
     {isTicketModalOpen && (
         <CreateTicketModal 
         setIsTicketModalOpen={setIsTicketModalOpen}
-        buildingId={id} />
+        buildingId={id}
+        setTickets={setTickets} />
     )};
     </section>
   )

@@ -3,15 +3,17 @@ import Image from 'next/image'
 import React, { SetStateAction, useState } from 'react'
 import Input from './ui/input/Input'
 import Button from './ui/button/Button'
-import { ITicketData } from '@/interfaces/interface'
+import { ITicketData, ITicketResp } from '@/interfaces/interface'
 import { RiArrowDownSLine } from 'react-icons/ri'
 import { Categories, categoryValues, Priority, priorityValues } from '@/enums/role.enum'
+import { createTicket } from '@/services/tickets/createTicket'
 type Params = {
     setIsTicketModalOpen: React.Dispatch<SetStateAction<boolean>>;
     buildingId: string;
+    setTickets: React.Dispatch<SetStateAction<ITicketResp[]>>
 }
 
-const CreateTicketModal: React.FC<Params> = ({setIsTicketModalOpen, buildingId}) => {
+const CreateTicketModal: React.FC<Params> = ({setIsTicketModalOpen, buildingId, setTickets}) => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [isCategoryModalOpen, setisCategoryModalOpen] = useState<boolean>(false);
     const [isPriorityModalOpen, setisPriorityModalOpen] = useState<boolean>(false);
@@ -43,6 +45,24 @@ const CreateTicketModal: React.FC<Params> = ({setIsTicketModalOpen, buildingId})
         setisPriorityModalOpen(false)
     }
 
+    const handleSubmit = async () => {
+        if (!ticketData.title || !ticketData.description) {
+        alert("Please fill in all fields");
+        return;
+        }
+        try {
+            setIsLoading(true);
+            const res = await createTicket(buildingId, ticketData);
+            setTickets((prev) => [res, ...prev])
+            alert('ticket created successfully');
+            setIsTicketModalOpen(false);
+          } catch (error: any) {
+            console.log(error)
+          } finally {
+            setIsLoading(false);
+          }
+    }
+
   return (
     <div 
     onClick={() => setIsTicketModalOpen(prev => !prev)}
@@ -56,7 +76,7 @@ const CreateTicketModal: React.FC<Params> = ({setIsTicketModalOpen, buildingId})
                     fill
                     className='object-cover' />
                     <div className='absolute inset-0 flex flex-col justify-around items-center p-10 z-50 text-white'>
-                        <h1 className='text-white text-4xl'>Create Post For Building</h1>
+                        <h1 className='text-white text-4xl'>Create Ticket For Building</h1>
                         <Input
                         name='title'
                         onChange={handleChange}
@@ -127,7 +147,7 @@ const CreateTicketModal: React.FC<Params> = ({setIsTicketModalOpen, buildingId})
                         isLoading={isLoading}
                         width={300}
                         title='Create Post'
-                        /* onClick={handleSubmit} */
+                        onClick={handleSubmit}
                         loadingTitle='Creating Post...' />
                     </div>
                 </div>

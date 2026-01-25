@@ -8,7 +8,7 @@ export async function POST(
     const {id} = await params;
     const cookieStore = await cookies();
     const accessToken = cookieStore.get('accessToken')?.value;
-    const body = req.json();
+    const body = await req.json();
 
     if(!accessToken){
         return NextResponse.json({messgae: 'unauthorized'}, {status: 401})
