@@ -58,7 +58,8 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
           <h1 className='text-6xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Detail</h1>
           <div className='flex w-100 h-full justify-center items-center gap-3.5 text-2xl'>
             <span>My membership Status:</span>
-            <span className={`  px-5 py-2 rounded-sm border ${status?.status === 'verified' ? 'text-green-700 bg-green-300 border-green-700' : 'text-red-700 bg-red-300 border-red-700'}`}>{status?.status}</span>
+            <span className={`  px-5 py-2 rounded-sm border
+                 ${status?.status === 'verified' ? 'text-green-700 bg-green-300 border-green-700' : `${status?.status} === 'rejected` ? 'text-red-700 bg-red-300 border-red-700' : ``}`}>{status?.status || 'None'}</span>
           </div>
         </div>
         <div 
@@ -77,14 +78,11 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
                     </div>
                 </div>
         </div>
-        <ListPosts buildingId={id} />
-        <div className='flex justify-between h-50 items-center'>
+        <ListPosts 
+        setIsPostModalOpen={setIsPostModalOpen}
+        buildingId={id} />
+        <div className='flex justify-start h-50 items-center'>
           <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
-          <Button
-          title='Create Post'
-          loadingTitle='Creating Post...'
-          onClick={() => setIsPostModalOpen((prev) => !prev)} 
-          />
         </div>
         <div className='grid grid-cols-5 gap-4'>
             <main className='col-span-3 mb-40'>

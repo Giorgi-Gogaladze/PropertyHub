@@ -2,13 +2,15 @@
 import { Iposts } from '@/interfaces/interface';
 import { getBuildingPosts } from '@/services/buildigns/getBuildingPosts';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react'
+import React, { SetStateAction, useEffect, useState } from 'react'
 import { TfiArrowCircleDown } from 'react-icons/tfi'
+import Button from './ui/button/Button';
 type Params = {
     buildingId: string;
+    setIsPostModalOpen: React.Dispatch<SetStateAction<boolean>>;
 }
 
-const ListPosts:React.FC<Params> = ({buildingId}) => {
+const ListPosts:React.FC<Params> = ({buildingId, setIsPostModalOpen}) => {
     const[isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [posts, setPosts] = useState<Iposts[] | []>([]);
 
@@ -30,12 +32,19 @@ const ListPosts:React.FC<Params> = ({buildingId}) => {
         <div className=' my-10 flex flex-col gap-8'>
             <div 
             onClick={() => setIsModalOpen(prev => !prev)}
-            className='flex gap-2 cursor-pointer'>
-                <h1 className=' text-(--dark-gray-text) text-4xl'>Building Posts</h1>
-                <span>
-                    <TfiArrowCircleDown 
-                    className={`text-4xl text-green-500 font-bold cursor-pointer ${isModalOpen ? 'transition-transform ease-in-out duration-500 rotate-180' : ' duration-500 rotate-0'}`} />
-                </span>
+            className='flex justify-between '>
+                <div className='flex gap-2 cursor-pointer'>
+                    <h1 className=' text-(--dark-gray-text) text-4xl'>Building Posts</h1>
+                    <span>
+                        <TfiArrowCircleDown 
+                        className={`text-4xl text-green-500 font-bold cursor-pointer ${isModalOpen ? 'transition-transform ease-in-out duration-500 rotate-180' : ' duration-500 rotate-0'}`} />
+                    </span>
+                </div>
+                <Button
+                title='Create Post'
+                loadingTitle='Creating Post...'
+                onClick={() => setIsPostModalOpen((prev) => !prev)} 
+                />
             </div>
             {isModalOpen && (
                 <div className='w-full h-auto border border-gray-200 rounded-xl p-3'>
