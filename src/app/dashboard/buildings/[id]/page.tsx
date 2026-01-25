@@ -9,6 +9,7 @@ import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
 import { getBuildingUnits } from '@/services/buildigns/getBuildingUnits';
 import { getMyMembership } from '@/services/buildigns/getMyMembership';
+import { getTickets } from '@/services/tickets/getTickets';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { use, useEffect, useState } from 'react'
@@ -31,15 +32,17 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
        const loadPageData = async () => {
         try {
             setIsLoading(true);
-            const [buildingData, unitsData, membershipData] = await Promise.all([
+            const [buildingData, unitsData, membershipData, ticketsData] = await Promise.all([
                 getBuilding(id),
                 getBuildingUnits(id),
-                getMyMembership(id).catch(() => ({ status: 'none' })) 
+                getMyMembership(id).catch(() => ({ status: 'none' })),
+                getTickets(id) 
             ]);
 
             setBuilding(buildingData);
             setUnist(unitsData);
             setStatus(membershipData);
+            setTickets(ticketsData);
         } catch (error) {
             console.error("Error loading building page:", error);
         } finally {

@@ -25,6 +25,7 @@ const ListTickets: React.FC<Params> = ({buildingId, setIsTicketModalOpen, ticket
                         <h1 className=' text-(--dark-gray-text) text-4xl'>Building Tickets</h1>
                         <span>
                             <TfiArrowCircleDown 
+                            onClick={() => setIsModalOpen(prev => !prev)}
                             className={`text-4xl text-green-500 font-bold cursor-pointer ${isModalOpen ? 'transition-transform ease-in-out duration-500 rotate-180' : ' duration-500 rotate-0'}`} />
                         </span>
                     </div>
@@ -43,16 +44,17 @@ const ListTickets: React.FC<Params> = ({buildingId, setIsTicketModalOpen, ticket
                         key={tics?.id}
                         href={`/dashboard/buildings/${buildingId}/post/${tics.id}`}>
                             <div
-                            className='flex flex-col items-start justify-center'>
+                            className='flex flex-col gap-2 items-start justify-center'>
                                 <h1>Title: {tics.title}</h1>
-                                <p>Content: {tics.content}</p>
+                                <p>Description: {tics.description}</p>
+                                <p>Status: {tics.status}</p>
                             </div>
                         </Link>
                        ) )}
                        </>)
                         : 
                         (<div className='w-full  h-18 text-3xl flex items-center justify-center'>
-                            <h1>No Posts For That Building</h1>
+                            <h1>No Tickets For That Building</h1>
                         </div>)}
                     </div>
                 )}
