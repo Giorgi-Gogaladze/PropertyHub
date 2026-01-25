@@ -31,9 +31,10 @@ const ListPosts:React.FC<Params> = ({buildingId, setIsPostModalOpen}) => {
     <main className='w-full h-auto'>
         <div className=' my-10 flex flex-col gap-8'>
             <div 
-            onClick={() => setIsModalOpen(prev => !prev)}
             className='flex justify-between '>
-                <div className='flex gap-2 cursor-pointer'>
+                <div 
+                onClick={() => setIsModalOpen(prev => !prev)}
+                className='flex gap-2 cursor-pointer'>
                     <h1 className=' text-(--dark-gray-text) text-4xl'>Building Posts</h1>
                     <span>
                         <TfiArrowCircleDown 

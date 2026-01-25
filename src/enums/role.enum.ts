@@ -36,4 +36,32 @@ export const statusValues = [
   {title: "Rejected", value: Status.rejected },
 ]
 
+export enum Categories {
+  maintenance='maintenance',
+  repair='repair',
+  complaint='complaint',
+  other='other'
+}
+
+export const categoryValues = [
+  {title: "Maintenance", value: Categories.maintenance },
+  {title: "Repair", value: Categories.repair },
+  {title: "Complaint", value: Categories.complaint },
+  {title: "Other", value: Categories.other },
+]
+
+export enum Priority {
+  low='low',
+  medium='medium',
+  high='high',
+  urgent='urgent'
+}
+
+export const priorityValues = [
+  {title: "Low", value: Priority.low },
+  {title: "Medium", value: Priority.medium },
+  {title: "High", value: Priority.high },
+  {title: "Urgent", value: Priority.urgent },
+]
+
 

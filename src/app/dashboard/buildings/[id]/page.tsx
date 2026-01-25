@@ -1,8 +1,9 @@
 'use client'
 import CreatePostModal from '@/components/CreatePostModal';
+import CreateTicketModal from '@/components/CreateTicketModal';
 import CreateUnit from '@/components/CreateUnit';
 import ListPosts from '@/components/ListPosts';
-import Button from '@/components/ui/button/Button';
+import ListTickets from '@/components/ListTickets';
 import { IBuilding, IBuildingUnit, IPendingMembership } from '@/interfaces/interface'
 import useRoles from '@/lib/useRoles';
 import { getBuilding } from '@/services/buildigns/getBuilding';
@@ -18,7 +19,8 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
     const [units, setUnist] = useState<IBuildingUnit[] | []>([]);
     const [status, setStatus] = useState<IPendingMembership>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [isPostModalOpen, setIsPostModalOpen] = useState<boolean>(false);
+    const [isPostModalOpen, setIsPostModalOpen] = useState<boolean>(false); 
+    const [isTicketModalOpen, setIsTicketModalOpen] = useState<boolean>(false);
     const {id} = use(params);
     const {hasrole} = useRoles()
     const allowed = hasrole('building_admin','super_admin', 'manager');
@@ -81,6 +83,10 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
         <ListPosts 
         setIsPostModalOpen={setIsPostModalOpen}
         buildingId={id} />
+        <ListTickets
+        buildingId={id}
+        setIsTicketModalOpen={setIsTicketModalOpen}
+         />
         <div className='flex justify-start h-50 items-center'>
           <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
         </div>
@@ -121,7 +127,12 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
         <CreatePostModal 
         setIsPostModalOpen={setIsPostModalOpen}
         buildingId={id} />
-    )}
+    )};
+    {isTicketModalOpen && (
+        <CreateTicketModal 
+        setIsTicketModalOpen={setIsTicketModalOpen}
+        buildingId={id} />
+    )};
     </section>
   )
 }

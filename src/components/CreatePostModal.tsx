@@ -40,38 +40,38 @@ const CreatePostModal:React.FC<Params> = ({buildingId, setIsPostModalOpen}) => {
     <div 
     onClick={() => setIsPostModalOpen(prev => !prev)}
     className='fixed inset-0 bg-black/40 backdrop-blur-2xl z-30 flex items-center justify-center'>
-                <div
-                onClick={(e) => e.stopPropagation()}
-                 className='w-175 h-160 bg-white rounded-2xl relative overflow-hidden shadow-2xl'>
-                    <Image
-                    src='/images/dottedbg.jpg'
-                    alt='image'
-                    fill
-                    className='object-cover' />
-                    <div className='absolute inset-0 flex flex-col justify-around items-center p-10 z-50 text-white'>
-                        <h1 className='text-white text-4xl'>Create Post For Building</h1>
-                        <Input
-                        name='title'
-                        onChange={handleChange}
-                        value={postData.title}
-                        blackText={true}
-                        placeholder='Post Title . . .' 
-                        />
-                        <textarea
-                        onChange={(e) => setPostData({ ...postData, content: e.target.value})}
-                        name='content'
-                        value={postData.content}
-                        placeholder='Post Content . . .'
-                        className='bg-white border border-gray-200 text-xl rounded-xl w-full min-h-10 text-(--dark-gray-text) p-3' />
-                        <Button
-                        isLoading={isLoading}
-                        width={300}
-                        title='Create Post'
-                        onClick={handleSubmit}
-                        loadingTitle='Creating Post...' />
-                    </div>
-                </div>
+        <div
+        onClick={(e) => e.stopPropagation()}
+            className='w-175 h-160 bg-white rounded-2xl relative overflow-hidden shadow-2xl'>
+            <Image
+            src='/images/dottedbg.jpg'
+            alt='image'
+            fill
+            className='object-cover' />
+            <div className='absolute inset-0 flex flex-col justify-around items-center p-10 z-50 text-white'>
+                <h1 className='text-white text-4xl'>Create Post For Building</h1>
+                <Input
+                name='title'
+                onChange={handleChange}
+                value={postData.title}
+                blackText={true}
+                placeholder='Post Title . . .' 
+                />
+                <textarea
+                onChange={(e) => setPostData({ ...postData, content: e.target.value})}
+                name='content'
+                value={postData.content}
+                placeholder='Post Content . . .'
+                className='bg-white border border-gray-200 text-xl rounded-xl w-full min-h-10 text-(--dark-gray-text) p-3' />
+                <Button
+                isLoading={isLoading}
+                width={300}
+                title='Create Post'
+                onClick={handleSubmit}
+                loadingTitle='Creating Post...' />
             </div>
+        </div>
+    </div>
   )
 }
 

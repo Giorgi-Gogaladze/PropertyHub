@@ -69,3 +69,12 @@ export interface Iposts {
   createdAt: string; 
   updatedAt: string; 
 }
+
+export interface ITicketData {
+    title: string;
+    description: string;
+    category: 'maintenance' | 'repair' | 'complaint' | 'other';
+    priority: 'low' | 'medium' | 'high' | 'urgent';
+}
+
+
