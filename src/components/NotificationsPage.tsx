@@ -1,6 +1,7 @@
 'use client'
 import { INotificationsResp } from '@/interfaces/interface'
 import { getNotifications } from '@/services/notifications/getNotifications';
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react'
 
 const NotificationsPage = () => {
@@ -10,7 +11,7 @@ const NotificationsPage = () => {
         const getAllNotifications = async() => {
             try {
                 const result = await getNotifications();
-                setData(data);
+                setData(result);
             } catch (error:any) {
                 setError(error?.message)
             }
@@ -25,12 +26,12 @@ const NotificationsPage = () => {
 
             <div className="flex flex-col gap-3">
                 {data?.notifications.map((notif) => (
-                    <div 
-                        key={notif.id} 
-                        className={`p-4 rounded-lg border flex justify-between items-center ${
+                    <Link 
+                    href={`/dashboard/notifications/${notif.id}`}
+                    key={notif.id}>
+                    <div className={`p-4 rounded-lg border flex justify-between items-center ${
                             notif.readAt ? 'bg-white' : 'bg-blue-50 border-blue-200'
-                        }`}
-                    >
+                        }`}>
                         <div>
                             <h3 className={`font-semibold ${notif.readAt ? 'text-gray-700' : 'text-blue-900'}`}>
                                 {notif.title}
@@ -45,6 +46,7 @@ const NotificationsPage = () => {
                             <div className="h-2 w-2 bg-blue-500 rounded-full" />
                         )}
                     </div>
+                    </Link>
                 ))}
 
                 {data?.notifications.length === 0 && (
