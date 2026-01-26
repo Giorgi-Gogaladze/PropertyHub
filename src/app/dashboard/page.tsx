@@ -1,5 +1,6 @@
 'use client'
 import CreateBuildingModal from '@/components/CreateBuildingModal';
+import NotificationsPage from '@/components/NotificationsPage';
 import Button from '@/components/ui/button/Button'
 import { IBuilding } from '@/interfaces/interface';
 import rolesFilter from '@/lib/useRoles';
@@ -14,6 +15,7 @@ import React, { useEffect, useState } from 'react'
 const Dashboard = () => {
   const [buildings, setBuildings] = useState<IBuilding[]>([]);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
   const {hasrole} = rolesFilter();
   const pathname = usePathname();
@@ -62,13 +64,20 @@ const Dashboard = () => {
         </div>
 
         <div className='w-full h-18 bg-white shadow-2xl rounded-2xl border border-gray-200 flex items-center justify-around'>
-          <Link href='/dashboard'><div className={`nav ${pathname.startsWith('/dashboard') ? 'active' : ''}`}>Buildings Overview</div></Link>
-          <Link href='/dashboard/units'><div className={`nav ${pathname.startsWith('/dashboard/units') ? 'active' : ''}`}>Units</div></Link>
+          <Link 
+          onClick={() => setIsNotificationsOpen(false)}
+          href='/dashboard'><div className={`nav ${pathname.startsWith('/dashboard')&& !isNotificationsOpen ? 'active' : ''}`}>Buildings Overview</div></Link>
+          <div
+          onClick={() => setIsNotificationsOpen(true)}
+          className={`nav ${isNotificationsOpen ? 'active' : ''}`}>Notifications</div>
           <Link href='/dashboard/residents'><div className={`nav ${pathname.startsWith('/dashboard/residents') ? 'active' : ''}`}>Residents</div></Link>
           <Link href='/dashboard/tickets'><div className={`nav ${pathname.startsWith('/dashboard/tickets') ? 'active' : ''}`}>Tickets</div></Link>
           <Link href='/dashboard/comunity-fed'><div className={`nav ${pathname.startsWith('/dashboard/comunity-fed') ? 'active' : ''}`}>Comunity Fed</div></Link>
         </div>
 
+        {isNotificationsOpen ? (
+          <NotificationsPage />
+        ): (
         <div className='w-full grid grid-cols-2 grid-rows-2 gap-8'>
           {buildings.map((building) => (
             <Link 
@@ -93,6 +102,7 @@ const Dashboard = () => {
             </Link>
           ))}
         </div>
+        )}
       </div>
     </section> 
     {isModalOpen && (

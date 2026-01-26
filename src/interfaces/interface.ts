@@ -92,3 +92,23 @@ export interface ITicketResp {
   createdAt: string; 
   updatedAt: string; 
 }
+
+export interface INotification {
+    id: string;
+    userId: string;
+    type: string;
+    title: string;
+    body: string;
+    data: any;
+    readAt: string | null;
+    createdAt: string;
+}
+
+export interface INotificationsResp {
+    notifications: INotification[];
+    pagination: {
+        limit: number;
+        offset: number;
+        total: number;
+    };
+}
