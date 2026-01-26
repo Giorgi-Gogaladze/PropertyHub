@@ -2,7 +2,7 @@ import { fetchWithAuth } from "@/lib/fetchWithAuth";
 
 export async function assignTicket(ticketId: string, buildingId: string, userId: string) {
     try {
-        const res = await fetchWithAuth(`/api/buildings/${buildingId}/tickets/${ticketId}/assign`, {
+        const res = await fetchWithAuth(`/api/buildings/building-list/${buildingId}/tickets/${ticketId}/assign`, {
             method: 'PATCH',
             body: JSON.stringify({ assignedToUserId: userId }),
         });
