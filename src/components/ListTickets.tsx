@@ -42,7 +42,7 @@ const ListTickets: React.FC<Params> = ({buildingId, setIsTicketModalOpen, ticket
                        {tickets.map((tics: any) => (
                         <Link 
                         key={tics?.id}
-                        href={`/dashboard/buildings/${buildingId}/post/${tics.id}`}>
+                        href={`/dashboard/buildings/${buildingId}/ticket/${tics.id}`}>
                             <div
                             className='flex flex-col gap-2 items-start justify-center'>
                                 <h1>Title: {tics.title}</h1>
