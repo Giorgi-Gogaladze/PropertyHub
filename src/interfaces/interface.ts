@@ -118,3 +118,7 @@ export interface IAccessData {
     validFrom: string;
     validTo: string;
 }
+
+export interface IAccessStatus {
+    status: 'active'| 'used' | 'revoked'
+}
