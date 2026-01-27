@@ -112,3 +112,9 @@ export interface INotificationsResp {
         total: number;
     };
 }
+
+export interface IAccessData {
+    visitorName: string;
+    validFrom: string;
+    validTo: string;
+}

@@ -2,6 +2,7 @@
 import CreatePostModal from '@/components/CreatePostModal';
 import CreateTicketModal from '@/components/CreateTicketModal';
 import CreateUnit from '@/components/CreateUnit';
+import CreateVisitorPass from '@/components/CreateVisitorPass';
 import ListPosts from '@/components/ListPosts';
 import ListTickets from '@/components/ListTickets';
 import { IBuilding, IBuildingUnit, IPendingMembership, ITicketData, ITicketResp } from '@/interfaces/interface'
@@ -92,6 +93,7 @@ const page = ({params}: {params: Promise<{id: string}>}) => {
         setIsTicketModalOpen={setIsTicketModalOpen}
         tickets={tickets}
          />
+        <CreateVisitorPass buildingId={id} />
         <div className='flex justify-start h-50 items-center'>
           <h1 className='text-3xl leading-2 tracking-wide font-bold text-(--dark-gray-text)'>Building Units</h1>
         </div>

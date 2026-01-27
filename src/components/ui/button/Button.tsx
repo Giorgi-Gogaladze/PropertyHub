@@ -5,12 +5,14 @@ interface IButton {
     onClick?: () =>void;
     isLoading?: boolean;
     loadingTitle?: string;
-    font?: number
+    font?: number;
+    type?: "submit" | "reset" | "button" | undefined;
 }
 
-const Button = ({title, width=200, onClick, isLoading, loadingTitle, font=22}: IButton) => {
+const Button = ({title, width=200, onClick, isLoading, loadingTitle, font=22, type='button'}: IButton) => {
   return (
     <button 
+      type={type}
       disabled={isLoading}
       onClick={onClick}
       style={{ width: `${width}px` }}
