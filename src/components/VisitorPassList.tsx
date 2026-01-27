@@ -1,5 +1,6 @@
 'use client'
-import { getAllVisitorPasses } from '@/services/access/getAllvisitorPasses';
+import { getAllVisitorPasses } from '@/services/access/getAllVisitorPasses';
+import { revokeVisitorPass } from '@/services/access/revokePass';
 import React, { useEffect, useState } from 'react'
 
 const VisitorPassList = ({ buildingId }: { buildingId: string }) => {
@@ -19,29 +20,56 @@ const VisitorPassList = ({ buildingId }: { buildingId: string }) => {
         fetchPasses();
     }, [buildingId]);
 
+    const handleRevoke = async (id: string) => {
+    if (!confirm("Are you sure you want to revoke this pass?")) return;
+    
+    try {
+        await revokeVisitorPass(id, buildingId);
+        setPasses(prev => prev.map(p => 
+            p.id === id ? { ...p, status: 'revoked' } : p
+        ));
+    } catch (err: any) {
+        alert(err.message);
+    }
+};
+
     if (loading) return <p className="text-white">Loading passes...</p>;
 
     return (
-        <div className="grid gap-4 z-50 w-full relative overflow-y-scroll">
-            <div className='flex justify-center'>
-            {passes.map((pass) => (
-                <div key={pass.id} className="bg-white p-4 rounded-xl flex justify-between items-center shadow-lg">
-                    <div>
-                        <p className="font-bold text-black">{pass.visitorName}</p>
-                        <p className="text-xs text-gray-500">
-                            Valid: {new Date(pass.validFrom).toLocaleDateString()}
-                        </p>
+        <div className="z-50 w-full relative overflow-y-auto max-h-125 pr-2">
+            <div className='flex flex-col gap-4'>
+                {passes.map((pass) => (
+                    <div key={pass.id} className="bg-white p-4 rounded-xl flex justify-between items-center shadow-lg transition-all hover:scale-[1.01]">
+                        <div className="flex flex-col gap-1">
+                            <p className="font-bold text-black text-lg">{pass.visitorName}</p>
+                            <p className="text-xs text-gray-500">
+                                Valid: {new Date(pass.validFrom).toLocaleDateString()}
+                            </p>
+                            <div className={`w-fit px-2 py-0.5 rounded text-[10px] font-bold ${
+                                pass.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                            }`}>
+                                {pass.status.toUpperCase()}
+                            </div>
+                        </div>
+
+                        {pass.status === 'active' && (
+                            <button 
+                                onClick={() => handleRevoke(pass.id)}
+                                className="bg-red-500 hover:bg-red-600 text-white text-xs px-4 py-2 rounded-lg font-semibold transition-colors"
+                            >
+                                Revoke
+                            </button>
+                        )}
                     </div>
-                    <div className={`px-3 py-1 rounded-full text-xs font-bold ${
-                        pass.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
-                    }`}>
-                        {pass.status.toUpperCase()}
+                ))}
+                
+                {passes.length === 0 && (
+                    <div className="flex flex-col items-center justify-center py-20 text-white">
+                        <p className="text-4xl font-bold opacity-50">No passes found</p>
                     </div>
-                </div>
-            ))}
-            {passes.length === 0 && <p className="text-white font- text-6xl">No passes found.</p>}
+                )}
+            </div>
         </div>
-    </div>
     );
 }
 
