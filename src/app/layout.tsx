@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Lato } from "next/font/google";
-import Navbar from "@/components/Navbar";
 import UserBootstrap from "../UserBootstrap";
 import LayoutWrapper from "@/components/LayoutWrapper";
 

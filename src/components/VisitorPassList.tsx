@@ -84,7 +84,7 @@ const VisitorPassList = ({ buildingId }: { buildingId: string }) => {
                 
                 {passes.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-20 text-white">
-                        <p className="text-4xl font-bold opacity-50">No passes found</p>
+                        <p className="text-4xl font-bold z-30 opacity-50">No passes found</p>
                     </div>
                 )}
             </div>

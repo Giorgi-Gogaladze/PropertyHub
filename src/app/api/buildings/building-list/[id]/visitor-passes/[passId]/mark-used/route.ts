@@ -6,6 +6,7 @@ export async function PATCH(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const { id } = await params;
+    const passId = id;
     const cookieStore = await cookies();
     const accessToken = cookieStore.get('accessToken')?.value;
 
@@ -14,7 +15,7 @@ export async function PATCH(
     }
 
     try {
-        const res = await fetch(`https://techgazzeta.org/access/visitor-passes/${id}/revoke`, {
+        const res = await fetch(`https://techgazzeta.org/access/visitor-passes/${passId}/mark-used`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
@@ -26,7 +27,10 @@ export async function PATCH(
 
         if (!res.ok) {
             return NextResponse.json(
-                { message: data?.message || 'failed to revoke visitor pass' },
+                { 
+                    message: data?.error?.message || 'failed to mark pass as used',
+                    code: data?.error?.code 
+                },
                 { status: res.status }
             );
         }

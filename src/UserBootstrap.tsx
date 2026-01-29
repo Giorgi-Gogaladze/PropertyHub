@@ -18,7 +18,7 @@ const UserBootstrap = ({children}: {children: React.ReactNode}) => {
         })
 
         return () => { cancelled = true}
-    },[setUser])
+    },[setUser, pathname])
 
 
   return (<>{children}</>)

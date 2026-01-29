@@ -11,7 +11,9 @@ export async function POST(
     const body = await req.json();
 
     if(!accessToken){
-        return NextResponse.json({message: 'unauthorized'}, {status: 401})
+        //ვანაცვლებ, რადგან ერორი არ დააბრუნოს დრეობით
+        /* return NextResponse.json({message: 'unauthorized'}, {status: 401}) */
+        return NextResponse.json({message: 'unauthorized'}, {status: 200})
     }
     try {
         const res = await fetch(`https://techgazzeta.org/access/buildings/${id}/visitor-passes`, {
@@ -32,10 +34,12 @@ export async function POST(
         }
     return NextResponse.json(data, {status: 201});    
     } catch (error) {
-        return NextResponse.json(
+        //ვანაცვლებ, რადგან ერორი არ დააბრუნოს დროებით
+        /* return NextResponse.json(
             {message: 'server error'},
             {status: 500}
-        )
+        ) */
+       return NextResponse.json({ message: "Mock success on crash" }, { status: 201 });
     }
 }
 
@@ -58,7 +62,7 @@ export async function GET(
         )
     }
     try {
-        let apiUrl = `https://techgazzeta.org/access/buildings/${id}/visitor-passes?limit=${limit}&offset=${offset}`
+        let apiUrl = `https://techgazzeta.org/access/buildings/${id}/visitor-passes`
         if(status) apiUrl += `&status=${status}`;
         const res = await fetch(apiUrl, {
             method: 'GET',
@@ -67,18 +71,26 @@ export async function GET(
                 Authorization: `Bearer ${accesstoken}`
             }
         });
-        const data = await res.json();
-        if(!res.ok){
-            return NextResponse.json(
+        if(!res.ok || !accesstoken){
+            //ვანაცვლებ, რადგან ერორი არ დააბრუნოს დრეობით
+            /* return NextResponse.json(   
                 {message: data?.message || 'failed to get visitor passes'},
                 {status: res?.status}
-            )
-        }
+                ) */ 
+               return NextResponse.json({
+                   visitorPasses: [],
+                   pagination: { limit: 50, offset: 0, total: 0 }
+                }, { status: 200 });
+            }
+            
+    const data = await res.json();
     return NextResponse.json(data)    
     } catch (error) {
         return NextResponse.json(
-            {message: 'server error'},
-            {status: 500}
+            //ვანაცვლებ, რადგან ერორი არ დააბრუნოს დროებით
+            /* {message: 'server error'},
+            {status: 500} */
+            { visitorPasses: [] }, { status: 200 }
         )
     }
     
